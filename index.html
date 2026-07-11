@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 2nd Birthday, Dhanvik! 🎂</title>
+<style>
+
+/* ═══════════════════════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════════════════════ */
+:root {
+  --navy:    #060418;
+  --deep:    #120840;
+  --violet:  #2A1870;
+  --gold:    #FFD166;
+  --gold2:   #C9973A;
+  --rose:    #FF8FA3;
+  --cream:   #FFFBF5;
+  --surface: #FFFFFF;
+  --text:    #180C50;
+  --muted:   #7862A5;
+  --shadow:  0 8px 40px rgba(24,12,80,.13);
+  --r: 18px;
+  --t: .3s ease;
+}
+
+/* ═══════════════════════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+/* ═══════════════════════════════════════════════════════
+   HERO
+═══════════════════════════════════════════════════════ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% -10%, #3A20A0 0%, transparent 65%),
+    radial-gradient(ellipse 60% 50% at 80% 100%, #200A60 0%, transparent 60%),
+    linear-gradient(175deg, #080520 0%, #120840 55%, #0A0332 100%);
+  overflow: hidden;
+  padding: 5rem 2rem 7rem;
+  text-align: center;
+}
+
+#confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* sparkle dots */
+.sp-layer { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.sp {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: twinkle var(--d,3s) var(--dl,0s) ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity:0; transform:scale(0) rotate(0deg); }
+  50%      { opacity:1; transform:scale(1.5) rotate(180deg); }
+}
+
+/* balloons */
+.bl-layer { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:0; }
+.bl {
+  position:absolute;
+  bottom:-90px;
+  font-size:2.25rem;
+  animation: rise var(--d,9s) var(--dl,0s) ease-in infinite;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,.3));
+}
+@keyframes rise {
+  0%   { transform:translateY(0) rotate(-5deg); opacity:.85; }
+  30%  { transform:translateY(-30vh) translateX(18px) rotate(4deg); }
+  60%  { transform:translateY(-62vh) translateX(-14px) rotate(-3deg); }
+  100% { transform:translateY(-115vh) rotate(3deg); opacity:0; }
+}
+
+/* hero content */
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+}
+
+.hero-eye {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: .75rem;
+}
+
+/* ── candle ── */
+.candle-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: -1.5rem;
+}
+.flame-tip {
+  width: 10px;
+  height: 18px;
+  border-radius: 50% 50% 30% 30%;
+  background: radial-gradient(ellipse at 50% 85%, #fff 0%, #ffe066 30%, #ff9500 75%, transparent 100%);
+  filter: blur(.4px);
+  animation: flicker .4s ease-in-out infinite alternate;
+  box-shadow: 0 0 8px 3px rgba(255,200,60,.5), 0 0 20px 6px rgba(255,130,0,.25);
+}
+@keyframes flicker {
+  0%   { transform:rotate(-3deg) scaleY(1)   scaleX(1);    filter:blur(.4px) brightness(1.1); }
+  100% { transform:rotate(3deg)  scaleY(.86) scaleX(.92);  filter:blur(.7px) brightness(.9); }
+}
+.wick {
+  width: 2px;
+  height: 9px;
+  background: linear-gradient(to bottom, #a0684a, #5c3a1a);
+}
+.candle-body {
+  width: 14px;
+  height: 28px;
+  border-radius: 3px 3px 1px 1px;
+  background: linear-gradient(to right, #fff8dc 0%, #ffd700 40%, #fff0a0 70%, #ffd700 100%);
+  box-shadow: 0 2px 8px rgba(255,200,60,.35);
+}
+
+/* ── the big "2" ── */
+.big-num {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(7.5rem, 23vw, 17rem);
+  font-weight: 900;
+  color: transparent;
+  -webkit-text-stroke: 3px var(--gold);
+  text-shadow:
+    0 0 60px rgba(255,209,102,.4),
+    0 0 140px rgba(255,209,102,.18),
+    0 0 280px rgba(255,150,50,.1);
+  line-height: .9;
+  letter-spacing: -.04em;
+  animation: num-float 5.5s ease-in-out infinite;
+  user-select: none;
+}
+@keyframes num-float {
+  0%,100% { transform:translateY(0); }
+  50%      { transform:translateY(-16px); }
+}
+
+/* divider */
+.gold-rule {
+  width: 100px;
+  height: 1.5px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 1.25rem auto;
+}
+
+.hero-name {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 6.5vw, 5.5rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  text-shadow: 0 4px 50px rgba(255,209,102,.22);
+}
+.hero-date {
+  font-size: clamp(.875rem, 1.8vw, 1rem);
+  color: rgba(255,255,255,.48);
+  letter-spacing: .15em;
+  margin-top: .625rem;
+}
+
+/* scroll hint */
+.scroll-hint {
+  position: absolute;
+  bottom: 2.25rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .4rem;
+  color: rgba(255,255,255,.28);
+  font-size: .63rem;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  animation: nudge 2.6s ease-in-out infinite;
+}
+.scroll-hint::after {
+  content:'';
+  display:block;
+  width:1px; height:42px;
+  background: linear-gradient(to bottom, rgba(255,255,255,.28), transparent);
+}
+@keyframes nudge {
+  0%,100% { transform:translateX(-50%); }
+  50%      { transform:translateX(-50%) translateY(9px); }
+}
+
+/* ═══════════════════════════════════════════════════════
+   GALLERY
+═══════════════════════════════════════════════════════ */
+.gallery-sec {
+  padding: 6rem 1.5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.sec-hd { text-align:center; margin-bottom:3rem; }
+
+.eyebrow {
+  display:block;
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color: var(--violet);
+  margin-bottom:.5rem;
+}
+
+.sec-title {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text);
+  text-wrap: balance;
+  margin-bottom: .75rem;
+}
+.sec-sub {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  font-style: italic;
+}
+
+/* masonry grid */
+.masonry {
+  columns: 3;
+  column-gap: 1.1rem;
+}
+
+.photo-card {
+  break-inside: avoid;
+  margin-bottom: 1.1rem;
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: zoom-in;
+  opacity: 0;
+  transform: translateY(52px) scale(.95);
+  transition: opacity .7s ease, transform .7s ease, box-shadow var(--t);
+  position: relative;
+  background: #e8e0f5;
+}
+.photo-card.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+.photo-card:hover {
+  box-shadow: 0 20px 64px rgba(26,13,85,.25);
+  transform: translateY(-5px) scale(1.015) !important;
+}
+.photo-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform .55s ease;
+}
+.photo-card:hover img { transform: scale(1.04); }
+
+.photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(18,8,64,.65) 0%, rgba(18,8,64,.1) 50%, transparent 100%);
+  opacity: 0;
+  transition: opacity var(--t);
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem 1.1rem;
+}
+.photo-card:hover .photo-overlay { opacity: 1; }
+.po-icon { color:#fff; font-size:1.1rem; }
+
+/* ═══════════════════════════════════════════════════════
+   LIGHTBOX
+═══════════════════════════════════════════════════════ */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(6,4,24,.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 900;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+}
+#lightbox.open { display:flex; }
+
+#lb-img {
+  max-height: 84vh;
+  max-width: 88vw;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 32px 100px rgba(0,0,0,.6);
+  transition: opacity .18s ease;
+}
+
+.lb-btn {
+  position: absolute;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.14);
+  color: #fff;
+  cursor: pointer;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--t), transform var(--t);
+  line-height: 1;
+}
+.lb-btn:hover { background:rgba(255,209,102,.28); transform:scale(1.08); }
+#lb-close { top:1.25rem; right:1.25rem; width:42px; height:42px; font-size:1.1rem; }
+#lb-prev  { left:1.25rem; top:50%; transform:translateY(-50%); width:52px; height:52px; font-size:2rem; }
+#lb-next  { right:1.25rem; top:50%; transform:translateY(-50%); width:52px; height:52px; font-size:2rem; }
+#lb-prev:hover, #lb-next:hover { transform:translateY(-50%) scale(1.1); }
+#lb-counter {
+  position:absolute;
+  bottom:1.25rem; left:50%;
+  transform:translateX(-50%);
+  color:rgba(255,255,255,.45);
+  font-size:.8rem;
+  letter-spacing:.12em;
+}
+
+/* ═══════════════════════════════════════════════════════
+   WISHES
+═══════════════════════════════════════════════════════ */
+.wishes-sec {
+  background:
+    radial-gradient(ellipse 70% 50% at 30% 20%, #2D1B8A 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 80%, #1A0955 0%, transparent 55%),
+    linear-gradient(160deg, #080520 0%, #0D0638 100%);
+  padding: 7rem 1.5rem 6rem;
+}
+
+.wishes-sec .sec-hd { margin-bottom: 4rem; }
+
+/* big opening quote */
+.hero-quote {
+  max-width: 820px;
+  margin: 0 auto 5rem;
+  text-align: center;
+  position: relative;
+  padding: 0 1rem;
+}
+.q-mark {
+  font-family: Georgia, serif;
+  font-size: 9rem;
+  line-height: .35;
+  color: var(--gold);
+  opacity: .2;
+  display: block;
+  text-align: left;
+  margin-bottom: -1.5rem;
+  pointer-events: none;
+}
+.q-body {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  line-height: 1.8;
+  color: rgba(255,255,255,.92);
+  font-style: italic;
+  text-wrap: balance;
+}
+.q-rule {
+  width: 60px;
+  height: 1.5px;
+  background: var(--gold);
+  margin: 2.5rem auto 0;
+  opacity: .5;
+}
+
+/* wish cards */
+.wish-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  max-width: 940px;
+  margin: 0 auto 3rem;
+}
+.wish-card {
+  background: rgba(255,255,255,.055);
+  border: 1px solid rgba(255,209,102,.18);
+  border-radius: var(--r);
+  padding: 2.25rem 2rem;
+  opacity: 0;
+  transform: translateY(44px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.wish-card.vis { opacity:1; transform:translateY(0); }
+.wish-card:nth-child(2) { transition-delay: .16s; }
+.wish-card:hover { border-color: rgba(255,209,102,.35); }
+.w-icon { font-size:2.75rem; margin-bottom:1.1rem; line-height:1; }
+.w-text {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: rgba(255,255,255,.88);
+  font-style: italic;
+  margin-bottom: 1.4rem;
+}
+.w-sig {
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: .07em;
+  color: var(--gold);
+}
+
+/* joint wishes */
+.joint-wish {
+  max-width: 660px;
+  margin: 0 auto;
+  text-align: center;
+  background: rgba(255,209,102,.07);
+  border: 1px solid rgba(255,209,102,.22);
+  border-radius: var(--r);
+  padding: 3rem 2.5rem;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .7s ease .3s, transform .7s ease .3s;
+}
+.joint-wish.vis { opacity:1; transform:translateY(0); }
+.j-stars { font-size:1.5rem; letter-spacing:.6rem; margin-bottom:1.5rem; }
+.j-text {
+  font-family: Georgia, serif;
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  color: rgba(255,255,255,.88);
+  font-style: italic;
+  margin-bottom: 2rem;
+}
+.j-sig {
+  font-size: .9375rem;
+  font-weight: 600;
+  line-height: 1.75;
+  color: var(--gold);
+}
+.j-sig strong { font-size:1.0625rem; }
+
+/* ═══════════════════════════════════════════════════════
+   MUSIC BUTTON
+═══════════════════════════════════════════════════════ */
+#music-btn {
+  position: fixed;
+  bottom: 1.75rem;
+  left: 1.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .65rem 1.3rem;
+  border-radius: 100px;
+  background: rgba(18,8,64,.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,209,102,.22);
+  color: rgba(255,255,255,.9);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .07em;
+  z-index: 600;
+  transition: background var(--t), border-color var(--t), color var(--t), transform var(--t), box-shadow var(--t);
+  box-shadow: 0 4px 20px rgba(0,0,0,.3);
+}
+#music-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(0,0,0,.35); }
+#music-btn.on { background:var(--gold); color:var(--navy); border-color:transparent; }
+#music-btn.on:hover { background:#e8bc55; }
+
+/* equalizer bars inside button when playing */
+.eq {
+  display: none;
+  gap: 2px;
+  align-items: flex-end;
+  height: 14px;
+}
+#music-btn.on .eq { display:flex; }
+#music-btn.on .music-ico { display:none; }
+.eq-bar {
+  width: 3px;
+  background: var(--navy);
+  border-radius: 2px;
+  animation: eq var(--d,.6s) var(--dl,0s) ease-in-out infinite alternate;
+}
+@keyframes eq {
+  0%   { height: 3px; }
+  100% { height: 14px; }
+}
+
+/* ═══════════════════════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════════════════════ */
+.footer {
+  background: var(--navy);
+  padding: 3rem 1.5rem 4rem;
+  text-align: center;
+  color: rgba(255,255,255,.35);
+  font-size: .875rem;
+  letter-spacing: .06em;
+}
+.f-hearts { color:var(--rose); font-size:1.3rem; letter-spacing:.55rem; margin-bottom:1rem; }
+.f-name { color:rgba(255,255,255,.55); font-weight:600; }
+
+/* ═══════════════════════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════════════════════ */
+@media (max-width: 800px) {
+  .masonry { columns:2; }
+  .wish-cards { grid-template-columns:1fr; }
+  .gallery-sec { padding:4rem 1rem; }
+  .wishes-sec  { padding:5rem 1rem 4rem; }
+  #lightbox { padding:.75rem; }
+  /* bigger thumb targets for mobile */
+  #lb-prev, #lb-next { width:44px; height:44px; font-size:1.6rem; }
+  #lb-prev { left:.4rem; }
+  #lb-next { right:.4rem; }
+  #lb-close { top:.75rem; right:.75rem; }
+  /* nav buttons drop below image on very narrow screens */
+  .lb-btn { touch-action:manipulation; }
+}
+@media (max-width: 500px) {
+  .masonry { columns:2; column-gap:.6rem; }
+  .photo-card { margin-bottom:.6rem; border-radius:10px; }
+  .big-num { -webkit-text-stroke-width:2px; }
+  .joint-wish { padding:1.75rem 1rem; }
+  .wish-card  { padding:1.5rem 1.25rem; }
+  .hero-quote { padding:0 .5rem; }
+  .q-mark { font-size:6rem; }
+  .sec-hd { margin-bottom:2rem; }
+  .hero-inner { gap:.15rem; }
+  .gold-rule { margin:.75rem auto; }
+  /* stack lightbox nav below image on tiny phones */
+  #lb-prev { left:.25rem; }
+  #lb-next { right:.25rem; }
+  #music-btn { bottom:1rem; left:1rem; padding:.5rem 1rem; font-size:.75rem; }
+}
+
+/* ═══════════════════════════════════════════════════════
+   REDUCED MOTION
+═══════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .bl, .scroll-hint, .big-num, .flame-tip, .sp { animation:none !important; }
+  #confetti { display:none; }
+  .photo-card, .wish-card, .joint-wish { opacity:1; transform:none; transition:none; }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ── AUDIO ───────────────────────────────────────── -->
+<audio id="bgm" loop preload="auto" src="./music/music.mp3"></audio>
+
+<!-- ── MUSIC BUTTON ────────────────────────────────── -->
+<button id="music-btn" aria-label="Toggle music">
+  <span class="music-ico">🎵</span>
+  <div class="eq" aria-hidden="true">
+    <div class="eq-bar" style="--d:.5s;--dl:0s"></div>
+    <div class="eq-bar" style="--d:.7s;--dl:.1s"></div>
+    <div class="eq-bar" style="--d:.4s;--dl:.2s"></div>
+    <div class="eq-bar" style="--d:.6s;--dl:.05s"></div>
+  </div>
+  <span id="music-lbl">Music</span>
+</button>
+
+<!-- ═══════════════ HERO ══════════════════════════════ -->
+<section class="hero" id="hero">
+  <canvas id="confetti"></canvas>
+  <div class="sp-layer" id="sp-layer"></div>
+  <div class="bl-layer" id="bl-layer"></div>
+
+  <div class="hero-inner">
+    <p class="hero-eye">✨ &nbsp; Happy Birthday &nbsp; ✨</p>
+
+    <!-- candle + number -->
+    <div style="display:flex;flex-direction:column;align-items:center;">
+      <div class="candle-group">
+        <div class="flame-tip"></div>
+        <div class="wick"></div>
+        <div class="candle-body"></div>
+      </div>
+      <div class="big-num" aria-label="Turning 2">2</div>
+    </div>
+
+    <div class="gold-rule"></div>
+    <h1 class="hero-name">Dhanvik Guhan P</h1>
+    <p class="hero-date">Born 20th July 2024 &nbsp;·&nbsp; Turning Two</p>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true">scroll to celebrate</div>
+</section>
+
+<!-- ═══════════════ GALLERY ═══════════════════════════ -->
+<section class="gallery-sec" id="gallery-sec">
+  <div class="sec-hd">
+    <span class="eyebrow">Captured Moments</span>
+    <h2 class="sec-title">Two Years of Pure Joy</h2>
+    <p class="sec-sub">Every smile, every milestone, every little giggle — forever.</p>
+  </div>
+  <div class="masonry" id="masonry"></div>
+</section>
+
+<!-- ── LIGHTBOX ────────────────────────────────────── -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-btn" id="lb-close" aria-label="Close">✕</button>
+  <button class="lb-btn" id="lb-prev" aria-label="Previous">&#8249;</button>
+  <img id="lb-img" src="" alt="Birthday photo">
+  <button class="lb-btn" id="lb-next" aria-label="Next">&#8250;</button>
+  <p id="lb-counter"></p>
+</div>
+
+<!-- ═══════════════ WISHES ════════════════════════════ -->
+<section class="wishes-sec" id="wishes-sec">
+  <div class="sec-hd">
+    <span class="eyebrow" style="color:var(--gold)">A Letter to Our Son</span>
+    <h2 class="sec-title" style="color:#fff">Words from the Heart</h2>
+  </div>
+
+  <div class="hero-quote">
+    <span class="q-mark" aria-hidden="true">&ldquo;</span>
+    <p class="q-body">
+      From the moment you arrived, you turned our world upside down — and it has been the most beautiful ride imaginable. Two years of watching you discover, laugh, stumble, and grow have been the greatest gift of our lives. You are not just our child, Dhanvik — you are our entire world.
+    </p>
+    <div class="q-rule"></div>
+  </div>
+
+  <div class="wish-cards">
+    <div class="wish-card" id="wc1">
+      <div class="w-icon">👨‍👦</div>
+      <p class="w-text">
+        "My son, the day you were born I understood love in a way I never had before. Every time you smile at me, every time you reach up for my hand with your tiny fingers — you make me want to be the very best father I can be. You are my greatest pride, Dhanvik."
+      </p>
+      <p class="w-sig">— Appa &nbsp;(Prashanth)</p>
+    </div>
+    <div class="wish-card" id="wc2">
+      <div class="w-icon">👩‍👦</div>
+      <p class="w-text">
+        "Dhanvik, you grew under my heart for nine months, and since that very first day you have lived inside it. Watching you take your first steps, hearing your first real laugh, seeing those bright curious eyes discover the world — these are the moments I will carry forever, my darling baby."
+      </p>
+      <p class="w-sig">— Amma &nbsp;(Vennila)</p>
+    </div>
+  </div>
+
+  <div class="joint-wish" id="jwish">
+    <div class="j-stars">⭐ ⭐ ⭐</div>
+    <p class="j-text">
+      Two years ago, our family became complete. May every year ahead be overflowing with wonder, laughter, adventure, and all the love in this world — because that is exactly what you deserve, our little Dhanvik. Happy 2nd Birthday, baby.
+    </p>
+    <p class="j-sig">
+      With all our love, always and forever,<br>
+      <strong>Prashanth &amp; Vennila</strong>
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ════════════════════════════ -->
+<footer class="footer">
+  <div class="f-hearts">♥ ♥ ♥</div>
+  <p>Happy 2nd Birthday, <span class="f-name">Dhanvik Guhan P</span> &nbsp;·&nbsp; 20th July 2026</p>
+</footer>
+
+<!-- ═══════════════ SCRIPTS ═══════════════════════════ -->
+<script>
+/* ──────────────────────────────────────────────────────
+   CONFIG  —  add your own music file path if you have one
+   e.g.  MUSIC_FILE = "./music/birthday.mp3"
+────────────────────────────────────────────────────── */
+var MUSIC_FILE = "./music/music.mp3";
+
+var PHOTOS = [
+  "./images/img01.jpeg","./images/img02.jpeg","./images/img03.jpeg",
+  "./images/img04.jpeg","./images/img05.jpeg","./images/img06.jpeg",
+  "./images/img07.jpeg","./images/img08.jpeg","./images/img09.jpeg",
+  "./images/img10.jpeg","./images/img11.jpeg","./images/img12.jpeg",
+  "./images/img13.jpeg","./images/img14.jpeg","./images/img15.jpeg",
+  "./images/img16.jpeg","./images/img17.jpeg"
+];
+
+/* ──────────────────────────────────────────────────────
+   CONFETTI
+────────────────────────────────────────────────────── */
+!function() {
+  var cv  = document.getElementById("confetti");
+  var ctx = cv.getContext("2d");
+  var hero = document.getElementById("hero");
+  var CLR = ["#FFD166","#FF8FA3","#A0E9C0","#87CEEB","#C0A0FF","#FF9F43","#ffffff"];
+  var parts = [];
+
+  function resize() { cv.width = hero.offsetWidth; cv.height = hero.offsetHeight; }
+
+  function mkP() {
+    return { x:Math.random()*cv.width, y:-14, w:Math.random()*11+5, h:Math.random()*5+3,
+             vx:(Math.random()-.5)*2.2, vy:Math.random()*2.5+.8,
+             rot:Math.random()*360, rv:(Math.random()-.5)*5.5,
+             col:CLR[Math.floor(Math.random()*CLR.length)], op:Math.random()*.6+.38 };
+  }
+
+  function scatter() {
+    parts = [];
+    for (var i=0;i<170;i++) { var p=mkP(); p.y=Math.random()*cv.height; parts.push(p); }
+  }
+
+  function tick() {
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for (var i=0;i<parts.length;i++) {
+      var p=parts[i];
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot*Math.PI/180);
+      ctx.globalAlpha=p.op; ctx.fillStyle=p.col;
+      ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.rv;
+      if(p.y>cv.height+14) Object.assign(p,mkP());
+    }
+    requestAnimationFrame(tick);
+  }
+
+  resize();
+  window.addEventListener("resize",function(){resize();scatter();});
+  scatter(); tick();
+}();
+
+/* ──────────────────────────────────────────────────────
+   SPARKLES
+────────────────────────────────────────────────────── */
+!function() {
+  var layer=document.getElementById("sp-layer");
+  var COLS=["#FFD166","#FF8FA3","#A0E9C0","#fff"];
+  for(var i=0;i<55;i++){
+    var sp=document.createElement("div"); sp.className="sp";
+    sp.style.left=(Math.random()*100)+"%";
+    sp.style.top=(Math.random()*100)+"%";
+    var sz=Math.random()*4+1.5;
+    sp.style.width=sz+"px"; sp.style.height=sz+"px";
+    sp.style.background=COLS[Math.floor(Math.random()*COLS.length)];
+    sp.style.setProperty("--d",(2+Math.random()*4.5).toFixed(1)+"s");
+    sp.style.setProperty("--dl",(Math.random()*6).toFixed(1)+"s");
+    layer.appendChild(sp);
+  }
+}();
+
+/* ──────────────────────────────────────────────────────
+   BALLOONS
+────────────────────────────────────────────────────── */
+!function() {
+  var layer=document.getElementById("bl-layer");
+  var EM=["🎈","🎀","🎊","🎁","⭐","🌟","🎆","🎇","🎐"];
+  [5,13,23,36,50,64,74,85,93].forEach(function(left,i){
+    var el=document.createElement("span"); el.className="bl";
+    el.textContent=EM[i%EM.length];
+    el.style.left=left+"%";
+    el.style.setProperty("--d",(8+Math.random()*6).toFixed(1)+"s");
+    el.style.setProperty("--dl",(Math.random()*8).toFixed(1)+"s");
+    layer.appendChild(el);
+  });
+}();
+
+/* ──────────────────────────────────────────────────────
+   GALLERY  (masonry + scroll entrance + lightbox trigger)
+────────────────────────────────────────────────────── */
+(function(){
+  var ms = document.getElementById("masonry");
+  PHOTOS.forEach(function(src,i){
+    var card=document.createElement("div"); card.className="photo-card"; card.dataset.i=i;
+    var img=document.createElement("img");
+    img.src=src; img.alt="Birthday memory "+(i+1); img.loading="lazy";
+    var ov=document.createElement("div"); ov.className="photo-overlay";
+    ov.innerHTML='<span class="po-icon">🔍</span>';
+    card.appendChild(img); card.appendChild(ov);
+    card.addEventListener("click",function(){openLB(i);});
+    // staggered delay per column (0,1,2 => 0ms, 100ms, 200ms)
+    card.style.transitionDelay=(i%3*0.11).toFixed(2)+"s";
+    ms.appendChild(card);
+  });
+
+  var obs=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("visible"); obs.unobserve(e.target); }
+    });
+  },{threshold:0.07,rootMargin:"0px 0px -30px 0px"});
+
+  document.querySelectorAll(".photo-card").forEach(function(c){ obs.observe(c); });
+})();
+
+/* ──────────────────────────────────────────────────────
+   LIGHTBOX
+────────────────────────────────────────────────────── */
+var lbIdx=0, lbOpen=false;
+
+function openLB(i){
+  lbIdx=i;
+  var lb=document.getElementById("lightbox");
+  var img=document.getElementById("lb-img");
+  img.src=PHOTOS[i];
+  document.getElementById("lb-counter").textContent=(i+1)+" / "+PHOTOS.length;
+  lb.classList.add("open"); lbOpen=true;
+  document.body.style.overflow="hidden";
+}
+
+function closeLB(){
+  document.getElementById("lightbox").classList.remove("open");
+  lbOpen=false; document.body.style.overflow="";
+}
+
+function navLB(dir){
+  lbIdx=(lbIdx+dir+PHOTOS.length)%PHOTOS.length;
+  var img=document.getElementById("lb-img");
+  img.style.opacity="0";
+  setTimeout(function(){
+    img.src=PHOTOS[lbIdx]; img.style.opacity="1";
+    document.getElementById("lb-counter").textContent=(lbIdx+1)+" / "+PHOTOS.length;
+  },160);
+}
+
+document.getElementById("lb-close").addEventListener("click",closeLB);
+document.getElementById("lb-prev").addEventListener("click",function(){navLB(-1);});
+document.getElementById("lb-next").addEventListener("click",function(){navLB(1);});
+document.getElementById("lb-img").style.transition="opacity .16s ease";
+document.getElementById("lightbox").addEventListener("click",function(e){if(e.target===this)closeLB();});
+document.addEventListener("keydown",function(e){
+  if(!lbOpen)return;
+  if(e.key==="Escape")closeLB();
+  if(e.key==="ArrowLeft")navLB(-1);
+  if(e.key==="ArrowRight")navLB(1);
+});
+
+// touch swipe in lightbox
+var swipeX=0;
+document.getElementById("lightbox").addEventListener("touchstart",function(e){
+  swipeX=e.changedTouches[0].clientX;
+},{passive:true});
+document.getElementById("lightbox").addEventListener("touchend",function(e){
+  var dx=e.changedTouches[0].clientX-swipeX;
+  if(Math.abs(dx)>48) navLB(dx>0?-1:1);
+},{passive:true});
+
+/* ──────────────────────────────────────────────────────
+   WISHES  scroll entrance
+────────────────────────────────────────────────────── */
+var wObs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){e.target.classList.add("vis");wObs.unobserve(e.target);}
+  });
+},{threshold:0.18});
+["wc1","wc2","jwish"].forEach(function(id){
+  var el=document.getElementById(id); if(el) wObs.observe(el);
+});
+
+/* ──────────────────────────────────────────────────────
+   MUSIC  —  Web Audio Happy Birthday + HTML5 audio fallback
+────────────────────────────────────────────────────── */
+var AC=null, isOn=false, loopTmo=null, hasInt=false;
+
+// Happy Birthday melody: [frequency Hz, beats]
+var MELODY=[
+  [392,.75],[392,.25],[440,1],[392,1],[523,1],[494,2.5],
+  [392,.75],[392,.25],[440,1],[392,1],[587,1],[523,2.5],
+  [392,.75],[392,.25],[784,1],[659,1],[523,1],[494,1],[440,2.5],
+  [698,.75],[698,.25],[659,1],[523,1],[587,1],[523,3]
+];
+var BEAT=0.52; // seconds per beat
+
+function ensureAC(){
+  if(!AC) AC=new(window.AudioContext||window.webkitAudioContext)();
+  if(AC.state==="suspended") AC.resume();
+}
+
+// fixed: gain set before oscillators start, no idx scope bug
+function playNote(freq,start,beats){
+  var g=AC.createGain();
+  g.connect(AC.destination);
+  g.gain.setValueAtTime(0,start);
+  g.gain.linearRampToValueAtTime(0.18,start+0.05);
+  g.gain.exponentialRampToValueAtTime(0.001,start+beats*BEAT-0.04);
+  // fundamental + soft octave harmonic
+  [freq, freq*2].forEach(function(f,i){
+    var o=AC.createOscillator();
+    var hg=AC.createGain();
+    hg.gain.value = i===0 ? 1 : 0.25;
+    o.type="sine"; o.frequency.value=f;
+    o.connect(hg); hg.connect(g);
+    o.start(start); o.stop(start+beats*BEAT);
+  });
+}
+
+function scheduleMelody(){
+  if(!isOn) return;
+  ensureAC();
+  var t=AC.currentTime+0.15, total=0;
+  MELODY.forEach(function(n){ playNote(n[0],t+total,n[1]); total+=n[1]*BEAT; });
+  loopTmo=setTimeout(scheduleMelody,(total+2)*1000);
+}
+
+function startMusic(){
+  if(isOn) return;
+  isOn=true; updateBtn();
+  if(MUSIC_FILE){
+    var a=document.getElementById("bgm");
+    // resume audio context if needed (required on iOS/Safari)
+    if(!AC) AC=new(window.AudioContext||window.webkitAudioContext)();
+    AC.resume().then(function(){
+      a.play().then(function(){
+        // playing fine
+      }).catch(function(err){
+        // HTML5 audio failed — fall back to Web Audio melody
+        console.warn("Audio play failed, using melody fallback:", err.message);
+        scheduleMelody();
+      });
+    });
+  } else {
+    scheduleMelody();
+  }
+}
+
+function stopMusic(){
+  isOn=false;
+  clearTimeout(loopTmo);
+  updateBtn();
+  var a=document.getElementById("bgm");
+  a.pause(); a.currentTime=0;
+  if(AC) AC.suspend();
+}
+
+function updateBtn(){
+  var btn=document.getElementById("music-btn");
+  btn.classList.toggle("on",isOn);
+  document.getElementById("music-ico").style.display=isOn?"none":"inline";
+  document.getElementById("music-lbl").textContent=isOn?"Playing":"Music";
+}
+
+document.getElementById("music-btn").addEventListener("click",function(){
+  hasInt=true;
+  isOn?stopMusic():startMusic();
+});
+
+// auto-play when gallery scrolls into view, after first interaction
+["click","touchstart","keydown"].forEach(function(ev){
+  document.addEventListener(ev,function(){hasInt=true;},{once:true,passive:true});
+});
+
+var galObs=new IntersectionObserver(function(entries){
+  if(entries[0].isIntersecting&&hasInt&&!isOn){
+    startMusic(); galObs.disconnect();
+  }
+},{threshold:0.25});
+galObs.observe(document.getElementById("gallery-sec"));
+</script>
+
+</body>
+</html>
